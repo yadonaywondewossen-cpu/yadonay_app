@@ -97,7 +97,9 @@ function RegistrationPage({ onClose, onModeChange }) {
       </p>
       <p className="auth-privacy">Preview only — this form does not send or store your details.</p>
     </>
-  )
+  )<button className="auth-submit" type="submit">
+          Create account <ArrowIcon />
+        </button>
 
 
         />
