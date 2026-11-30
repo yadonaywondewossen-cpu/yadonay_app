@@ -94,7 +94,9 @@ function RegistrationPage({ onClose, onModeChange }) {
       <p className="auth-switch">
         Already have an account?{' '}
         <button type="button" onClick={() => onModeChange('signin')}>Sign in</button>
-      </p>
+     <button className="auth-submit" type="submit">
+          Create account <ArrowIcon />
+        </button> </p>
       <p className="auth-privacy">Preview only — this form does not send or store your details.</p>
     </>
   )<button className="auth-submit" type="submit">
