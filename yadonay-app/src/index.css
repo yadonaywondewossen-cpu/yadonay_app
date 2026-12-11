@@ -46,6 +46,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.section-label { display: inline-block; margin-bottom: 20px; color: var(--accent); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase
 #root {
   min-height: 100vh;
   overflow: hidden;
