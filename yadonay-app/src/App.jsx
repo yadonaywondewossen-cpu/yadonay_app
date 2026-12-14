@@ -1,25 +1,44 @@
-import { useState } from 'react'
+
+import { useState, useCallback } from 'react'
 import './App.css'
+
 import AuthDialog from './components/AuthDialog.jsx'
 import HomePage from './pages/HomePage.jsx'
 
 function App() {
   const [authMode, setAuthMode] = useState(null)
 
+  const openSignIn = useCallback(() => {
+    setAuthMode('signin')
+  }, [])
+
+  const openRegister = useCallback(() => {
+    setAuthMode('register')
+  }, [])
+
+  const closeAuth = useCallback(() => {
+    setAuthMode(null)
+  }, [])
+
+  const changeAuthMode = useCallback((mode) => {
+    setAuthMode(mode)
+  }, [])
+
   return (
-    <>
+    <div className="app">
       <HomePage
-        onSignIn={() => setAuthMode('signin')}
-        onRegister={() => setAuthMode('register')}
+        onSignIn={openSignIn}
+        onRegister={openRegister}
       />
-      {authMode && (
+
+      {authMode !== null && (
         <AuthDialog
           mode={authMode}
-          onClose={() => setAuthMode(null)}
-          onModeChange={setAuthMode}
+          onClose={closeAuth}
+          onModeChange={changeAuthMode}
         />
       )}
-    </>
+    </div>
   )
 }
 
