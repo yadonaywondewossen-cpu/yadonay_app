@@ -1,74 +1,44 @@
+import { useState, useCallback } from 'react'
+import './Portfolio.css'
 
-import { useEffect, useRef } from 'react'
-import RegistrationPage from '../pages/RegistrationPage.jsx'
-import SignInPage from '../pages/SignInPage.jsx'
+import AuthDialog from './components/AuthDialog.jsx'
+import PortfolioPage from './pages/PortfolioPage.jsx'
 
-function AuthDialog({ mode, onClose, onModeChange }) {
-  const dialogRef = useRef(null)
+function App() {
+  const [authMode, setAuthMode] = useState(null)
 
-  useEffect(() => {
-    const dialog = dialogRef.current
-
-    if (dialog && !dialog.open) {
-      dialog.showModal()
-    }
-
-    return () => {
-      if (dialog?.open) {
-        dialog.close()
-      }
-    }
+  const openSignIn = useCallback(() => {
+    setAuthMode('signin')
   }, [])
-<button
-        className="auth-close"
-        type="button"
-        aria-label="Close authentication dialog"
-        onClick={() => dialogRef.current?.close()}
-      >
-        <span />
-        <span />
-      </button>
+
+  const openRegister = useCallback(() => {
+    setAuthMode('register')
+  }, [])
+
+  const closeAuth = useCallback(() => {
+    setAuthMode(null)
+  }, [])
+
+  const changeAuthMode = useCallback((mode) => {
+    setAuthMode(mode)
+  }, [])
+
   return (
-    <dialog
-      className="auth-dialog"
-      ref={dialogRef}
-      aria-labelledby={
-        mode === 'register'
-          ? 'register-title'
-          : 'signin-title'
-      }
-      onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          event.currentTarget.close()
-        }
-      }}
-    >
+    <div className="app">
+      <PortfolioPage
+        onSignIn={openSignIn}
+        onRegister={openRegister}
+      />
 
-          {mode === 'register' ? ( <RegistrationPage onClose={() => dialogRef.current?.close()} onModeChange={onModeChange} /> ) : ( <SignInPage onClose={() => dialogRef.current?.close()} onModeChange={onModeChange
-      <button
-        className="auth-close"
-        type="button"
-        aria-label="Close authentication dialog"
-        onClick={() => dialogRef.current?.close()}
-      >
-        <span />
-        <span />
-      </button>
-
-      {mode === 'register' ? (
-        <RegistrationPage
-          onClose={() => dialogRef.current?.close()}
-          onModeChange={onModeChange}
-        />
-      ) : (
-        <SignInPage
-          onClose={() => dialogRef.current?.close()}
-          onModeChange={onModeChange}
+      {authMode !== null && (
+        <AuthDialog
+          mode={authMode}
+          onClose={closeAuth}
+          onModeChange={changeAuthMode}
         />
       )}
-    </dialog>
+    </div>
   )
 }
 
-export default AuthDialog
+export default App
