@@ -1,9 +1,8 @@
-
 import { useState, useCallback } from 'react'
-import './App.css'
+import './Portfolio.css'
 
 import AuthDialog from './components/AuthDialog.jsx'
-import HomePage from './pages/HomePage.jsx'
+import PortfolioPage from './pages/PortfolioPage.jsx'
 
 function App() {
   const [authMode, setAuthMode] = useState(null)
@@ -26,7 +25,7 @@ function App() {
 
   return (
     <div className="app">
-      <HomePage
+      <PortfolioPage
         onSignIn={openSignIn}
         onRegister={openRegister}
       />
