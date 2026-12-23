@@ -27,99 +27,21 @@ function RegistrationPage({ onClose, onModeChange }) {
       <form className="auth-form" onSubmit={handleSubmit}>
         <label>
           Full name
-           <input
-            type="text"
-            name="name"
-            placeholder="Your name"
-            autoComplete="name"
-            required
-          />
-          <label>
+          <input type="text" name="name" placeholder="Your name" autoComplete="name" required />
+        </label>
+        <label>
           Email address
-          <input
-            type="email"
-            name="email"
-            placeholder="you@example.com"
-            autoComplete="email"
-            required
-          />
-           <input<label>
-          Confirm password
-          <input
-            type="password"
-            name="confirmPassword"
-            placeholder="Enter your password again"
-            autoComplete="new-password"
-            minLength={8}
-            required
-          />
-        </label>
-            type="password"
-            name="confirmPassword"
-            placeholder="Enter your password again"
-            autoComplete="new-password"
-            minLength={8}
-            required
-          />
-        </label>
-        
+          <input type="email" name="email" placeholder="you@example.com" autoComplete="email" required />
         </label>
         <label>
           Password
-          <input
-            type="password"
-            name="password"
-            placeholder="At least 8 characters"
-            autoComplete="new-password"
-            minLength={8}
-            required
-          />
+          <input type="password" name="password" placeholder="At least 8 characters" autoComplete="new-password" minLength={8} required />
         </label>
         <label>
           Confirm password
-          <input
-            type="password"
-            name="confirmPassword"
-            placeholder="Enter your password again"
-            autoComplete="new-password"
-            minLength={8}
-            required
-          />
+          <input type="password" name="confirmPassword" placeholder="Enter your password again" autoComplete="new-password" minLength={8} required />
         </label>
-        <button className="auth-submit" type="submit">
-          Create account <ArrowIcon />
-        </button>
-        {notice && <p className="auth-notice" role="status">{notice}</p>}
-      </form>
-      <p className="auth-switch">
-        Already have an account?{' '}
-        <button type="button" onClick={() => onModeChange('signin')}>Sign in</button>
-     <button className="auth-submit" type="submit">
-          Create account <ArrowIcon />
-        </button> </p>
-      <p className="auth-privacy">Preview only — this form does not send or store your details.</p>
-    </>
-  )<button className="auth-submit" type="submit">
-          Create account <ArrowIcon />
-        </button>
-
-
-        />
-        </label>
-        <label>
-          Confirm password
-          <input
-            type="password"
-            name="confirmPassword"
-            placeholder="Enter your password again"
-            autoComplete="new-password"
-            minLength={8}
-            required
-          />
-        </label>
-        <button className="auth-submit" type="submit">
-          Create account <ArrowIcon />
-        </button>
+        <button className="auth-submit" type="submit">Create account <ArrowIcon /></button>
         {notice && <p className="auth-notice" role="status">{notice}</p>}
       </form>
       <p className="auth-switch">
@@ -129,5 +51,6 @@ function RegistrationPage({ onClose, onModeChange }) {
       <p className="auth-privacy">Preview only — this form does not send or store your details.</p>
     </>
   )
+}
 
 export default RegistrationPage
