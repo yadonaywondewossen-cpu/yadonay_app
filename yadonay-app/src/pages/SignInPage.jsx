@@ -11,8 +11,16 @@ function SignInPage({ onClose, onModeChange }) {
 
   return (
     <>
-    
-          />
+      <a className="wordmark auth-wordmark" href="#home" onClick={onClose} aria-label="Yadonay, home">
+        y<span>.</span>
+      </a>
+      <div className="eyebrow">WELCOME BACK</div>
+      <h2 id="signin-title">Good to see you again.</h2>
+      <p className="auth-description">Sign in to continue.</p>
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <label>
+          Email address
+          <input type="email" name="email" placeholder="you@example.com" autoComplete="email" required />
         </label>
         <label>
           Password
